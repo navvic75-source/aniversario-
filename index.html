@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversario Victor y Jenni - 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --fondo-pagina: #f4ecf7;
+            --lila-fuerte: #9370DB;    
+            --texto-gris: #555;
+            --blanco: #ffffff;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--fondo-pagina);
+            background-image: linear-gradient(to bottom, #f4ecf7, #e6e6fa); 
+            color: var(--texto-gris);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--lila-fuerte);
+            font-weight: normal;
+        }
+
+        /* --- PANTALLA DE INICIO (PORTADA) --- */
+        #pantalla-inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--fondo-pagina);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; 
+            transition: opacity 1s ease-out;
+        }
+
+        #pantalla-inicio h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        #pantalla-inicio p {
+            font-size: 1.5rem;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        .btn-comenzar {
+            background: var(--lila-fuerte);
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 1.5rem;
+            font-family: 'Great Vibes';
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(147, 112, 219, 0.4);
+            outline: none;
+        }
+
+        .btn-comenzar:hover {
+            background: #8A2BE2;
+            transform: scale(1.1);
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        #contenido-principal {
+            display: none; 
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(147, 112, 219, 0.1);
+            position: relative;
+            z-index: 10; 
+        }
+
+        /* --- ESTILOS DE LA HISTORIA --- */
+        .hero h1 {
+            font-size: 5rem;
+            margin: 0;
+            line-height: 1.2;
+            animation: fadeIn 2s ease;
+            text-shadow: 2px 2px 0px #fff;
+        }
+        .corazon-latido {
+            font-size: 60px;
+            color: var(--lila-fuerte);
+            animation: latido 1s infinite alternate;
+            margin: 20px 0;
+        }
+
+        /* Video */
+        .video-wrapper {
+            background: var(--blanco);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(147, 112, 219, 0.2);
+            width: 90%;
+            max-width: 400px;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            margin: 20px auto;
+        }
+        video {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+        }
+
+        /* Tarjetas y Galería */
+        .tarjeta {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(147, 112, 219, 0.15);
+            max-width: 600px;
+            margin: 20px;
+            border: 1px solid #e6e6fa;
+        }
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            width: 100%;
+        }
+        .foto-marco {
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(147, 112, 219, 0.2);
+            transition: transform 0.3s;
+        }
+        .foto-marco:hover { transform: scale(1.05) rotate(-1deg); z-index: 10; }
+        .foto-marco img { width: 100%; height: 250px; object-fit: cover; border-radius: 5px; }
+
+        /* Carta */
+        .papel {
+            background-color: #fff;
+            background-image: linear-gradient(#f5f5f5 1px, transparent 1px);
+            background-size: 100% 2rem; 
+            padding: 40px;
+            line-height: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            max-width: 700px;
+            text-align: left;
+            position: relative;
+            margin-bottom: 50px;
+            border-radius: 5px;
+        }
+        .papel::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            width: 150px;
+            height: 35px;
+            background: rgba(147, 112, 219, 0.5);
+            transform: translateX(-50%) rotate(-2deg);
+        }
+        .texto-carta {
+            white-space: pre-wrap;
+            font-family: 'Lato', sans-serif;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        /* Botón Final */
+        .btn-teamo {
+            background: var(--lila-fuerte);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-family: 'Great Vibes';
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(147, 112, 219, 0.4);
+        }
+        .btn-teamo:hover { background: #8A2BE2; transform: scale(1.1); }
+
+        /* Nieve */
+        .copo {
+            position: fixed;
+            top: -20px;
+            color: white;
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 2px rgba(147, 112, 219, 0.5);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation-name: caer;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes latido { from { transform: scale(1); } to { transform: scale(1.2); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes caer { 0% { transform: translateY(0); } 100% { transform: translateY(110vh); } }
+        
+        @media (max-width: 600px) {
+            .hero h1, #pantalla-inicio h1 { font-size: 3.5rem; }
+            .galeria { grid-template-columns: 1fr; }
+            .papel { padding: 20px; font-size: 1rem; }
+            .video-wrapper { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-fondo" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="pantalla-inicio">
+        <h1>Victor & Jenni</h1>
+        <p>Tenemos una historia que contar...</p>
+        <button class="btn-comenzar" onclick="iniciarExperiencia()">
+            Comenzar ❤️
+        </button>
+    </div>
+
+    <div id="contenido-principal">
+        
+        <section class="hero">
+            <h1>Victor & Jenni</h1>
+            <div class="corazon-latido">💜</div>
+            <p>15 DE DICIEMBRE, 2025</p>
+            <p style="margin-top: 20px; font-size: 1rem; opacity: 0.7;">(Desliza para leer nuestra historia)</p>
+        </section>
+
+        <section>
+            <h2>Nuestro Calendario Navideño</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1rem;">Un recuerdo especial de este día...</p>
+            <div class="video-wrapper">
+                <video id="video-calendario" controls playsinline>
+                    <source src="calendario.mp4" type="video/mp4">
+                    Tu navegador no soporta video HTML5.
+                </video>
+            </div>
+        </section>
+
+        <section>
+            <div class="tarjeta">
+                <h2>Un Año Inolvidable</h2>
+                <p>
+                    "Lo que hemos construido no solo es fuerte, es inquebrantable ✨. 
+                    Prometo seguir cuidando de nosotros para que este amor sea eterno."
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Nuestros Momentos</h2>
+            <div class="galeria">
+                <div class="foto-marco"><img src="foto1.jpg" alt="Foto 1"></div>
+                <div class="foto-marco"><img src="foto2.jpg" alt="Foto 2"></div>
+                <div class="foto-marco"><img src="foto3.jpg" alt="Foto 3"></div>
+                <div class="foto-marco"><img src="foto4.jpg" alt="Foto 4"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Para mi Niña...</h2>
+            <br>
+            <div class="papel">
+                <div class="texto-carta">
+Mi amor, hoy 15 de diciembre del presente año 🎉✨ (2025), miro hacia atrás y lo único que veo es gratitud, felicidad, paz, amor 🥰.
+
+Lo que hemos construido no solo es fuerte, es inquebrantable 🤭✨ prometo seguir cuidando de nosotros para que este amor sea eterno 💝😙.
+
+Mi vida, hoy celebramos por un próximo año más juntos 🎇🎈🥺 sin duda eres y siempre serás lo más maravilloso que Dios ha puesto en mi destino 🫂🎄.
+
+Estoy totalmente agradecido por ser esa novia, amiga, mejor amiga, compañera de viaje ✈️🌍. En un mundo donde todo cambia muy rápido, mi amor por ti permanecerá tan fresco y vivo como si fuera el primer día 🙈❤️.
+
+Te sorprenderá que diga esto, pero bueno, jajaja, brindo por ti, por mí y por la magia que nos rodea para seguir eligiéndonos 🍷🥂 cada mañana.
+
+Escribirte como siempre es un honor porque no te hablo yo, te habla mi corazón 🤭❤️. Te amo con una sinceridad absoluta, esa que da paz y certeza día tras día 🕊️😃.
+
+Me fascina la idea de que seas mi compañera de vida, mi cómplice perfecto, con la que pueda reír a carcajadas y también ponernos serios cuando la situación lo amerite 🫂🎄.
+
+Pero para ser muy sincero y honesto, existe otra parte de mí que ni yo conozco 🙈 pero me desarma en su totalidad y por un simple motivo, tú, mi niña 🥺.
+
+Esa mirada tuya (Cocina), que pasa de la dulzura al coqueteo descarado 🔥🤭 en unos milisegundos, me vuelves loco. Donde el respeto se mezcla con un deseo urgente que no se pueda frenar. Admiro tu mente brillante, pero también deseo cada centímetro de tu cuerpo 🙈🔥.
+
+Mil gracias por ser esa amiga en las risas y esa amante en el silencio, quiero seguir descubriendo la vida contigo 🥰💝.
+
+Eres todo lo que quiero y anhelo hoy, mañana, pasado y en cada travesura que nos falte 🔥❤️.
+
+Por mil 15 de diciembres más junto a ti 🎄✨.
+Eres lo mejor de mi 2025 y de toda mi vida 🙈💖
+
+Te ama tu niño Victor 🌻❤️
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Te Amo Infinitamente</h2>
+            <br>
+            <button class="btn-teamo" onclick="alert('¡Gracias por hacerme tan feliz, Jenni! ❤️')">
+                ¿Me das un beso?
+            </button>
+        </section>
+    </div>
+
+    <script>
+        // --- CONTROL DE INICIO ---
+        function iniciarExperiencia() {
+            var portada = document.getElementById('pantalla-inicio');
+            var contenido = document.getElementById('contenido-principal');
+            var musica = document.getElementById('musica-fondo');
+
+            // Efecto fade-out portada
+            portada.style.opacity = '0';
+
+            setTimeout(function() {
+                portada.style.display = 'none';
+                contenido.style.display = 'block';
+                
+                // Efecto fade-in contenido
+                setTimeout(() => {
+                    contenido.style.opacity = '1';
+                }, 50);
+
+                // Iniciar música
+                musica.play().catch(e => console.log("Audio bloqueado inicialmente"));
+            }, 1000);
+        }
+
+        // --- CONTROL INTELIGENTE DE AUDIO ---
+        const video = document.getElementById('video-calendario');
+        const musica = document.getElementById('musica-fondo');
+
+        // 1. Cuando el video se reproduce -> Pausar música de fondo
+        video.addEventListener('play', function() {
+            musica.pause();
+        });
+
+        // 2. Cuando el video se pausa (manual o fin) -> Reanudar música
+        video.addEventListener('pause', function() {
+            // Solo reanudar si el usuario ya había entrado (portada oculta)
+            if(document.getElementById('contenido-principal').style.display === 'block') {
+                musica.play();
+            }
+        });
+
+        // 3. Cuando el video termina -> Reanudar música
+        video.addEventListener('ended', function() {
+            musica.play();
+        });
+
+
+        // --- EFECTO NIEVE ---
+        function crearNieve() {
+            const copo = document.createElement('div');
+            copo.innerHTML = '❄';
+            copo.classList.add('copo');
+            copo.style.left = Math.random() * 100 + 'vw';
+            copo.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            copo.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            copo.style.opacity = Math.random();
+            document.body.appendChild(copo);
+            setTimeout(() => { copo.remove(); }, 8000);
+        }
+        setInterval(crearNieve, 100);
+    </script>
+
+</body>
+</html>
